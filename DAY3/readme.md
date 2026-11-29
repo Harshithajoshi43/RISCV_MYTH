@@ -94,3 +94,6 @@
 
 <img width="1855" height="995" alt="image" src="https://github.com/user-attachments/assets/2e2566d9-a9af-4f97-aaa3-6a2387764128" />
 
+### Calculator with single valued memory
+
+<img width="1858" height="973" alt="image" src="https://github.com/user-attachments/assets/1fe5cc33-bba5-49ee-9af7-9c4126f77dab" />
