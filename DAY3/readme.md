@@ -97,3 +97,6 @@
 ### Calculator with single valued memory
 
 <img width="1858" height="973" alt="image" src="https://github.com/user-attachments/assets/1fe5cc33-bba5-49ee-9af7-9c4126f77dab" />
+
+### Hierarchical Pythagorean 3D Distance calculation
+<img width="1858" height="973" alt="image" src="https://github.com/user-attachments/assets/47d70f69-3e32-426e-84a6-cdb3fce4f179" />
