@@ -55,3 +55,14 @@
 ### register file read part 2
 <img width="1011" height="834" alt="image" src="https://github.com/user-attachments/assets/9968de38-d876-42a9-97aa-09d1d9bb3d00" />
 <img width="1315" height="839" alt="image" src="https://github.com/user-attachments/assets/0595cdbc-3d1a-4395-9382-5650cdb1463d" />
+
+### Branches
+<img width="1482" height="831" alt="image" src="https://github.com/user-attachments/assets/f9647e60-7a1a-4e5f-83c2-2301656098ce" />
+<img width="1482" height="831" alt="image" src="https://github.com/user-attachments/assets/6bfe5e5d-f00f-492f-9fd4-d4627fe86664" />
+<img width="1795" height="935" alt="image" src="https://github.com/user-attachments/assets/e9743960-4073-4b93-a8b2-264d2c6d703d" />
+### Branches2
+<img width="1036" height="839" alt="image" src="https://github.com/user-attachments/assets/8a1fba20-35e4-4372-8389-2c891c35450d" />
+<img width="1383" height="880" alt="image" src="https://github.com/user-attachments/assets/4a7417e6-d45a-4a1d-87b8-70ea6f554864" />
+### Testbench
+<img width="1002" height="840" alt="image" src="https://github.com/user-attachments/assets/81c87ae0-b30b-4507-922b-5cfb8f548715" />
+
