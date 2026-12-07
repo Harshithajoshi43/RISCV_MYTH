@@ -356,20 +356,20 @@ These screenshots provide visual evidence of the input stimulus and the resultin
 
 ## 7. Project Files
 
-The repository contains the Verilog source files and testbenches used for the experiment.
+The following files are included in this project:
 
-| File | Description |
+| File Name | Description |
 |---|---|
-| `src/module/avsdpll.v` | Behavioural PLL model |
-| `src/module/avsdpll_baseline.v` | Backup of the original PLL model |
-| `src/module/testbench_baseline.v` | Baseline simulation testbench |
-| `src/module/testbench_step.v` | Frequency-step testbench |
-| `src/module/testbench_jitter.v` | Jitter simulation testbench |
-| `src/module/vsdbabysoc.v` | Top-level VSDBabySoC module |
-| `src/module/avsddac.v` | DAC behavioural model |
-| `src/module/rvmyth.v` | Generated RISC-V processor module |
-
----
+| `readme.md` | Project documentation |
+| `avsdpll.v` | Behavioural PLL model |
+| `avsdpll_baseline.v` | Baseline PLL model copy |
+| `avsddac.v` | DAC behavioural model |
+| `clk_gate.v` | Clock-gating module |
+| `rvmyth.v` | Generated RISC-V processor RTL |
+| `vsdbabysoc.v` | VSDBabySoC top-level module |
+| `testbench_baseline.v` | Baseline simulation testbench |
+| `testbench_step.v` | Frequency-step simulation testbench |
+| `testbench_jitter.v` | Jitter simulation testbench |
 
 ## 8. References and Observations
 
