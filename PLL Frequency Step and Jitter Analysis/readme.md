@@ -190,14 +190,72 @@ Since most of the weight is assigned to the previous period, sudden changes in t
 In the current experiment, this smoothing equation is commented out. Therefore, the simulation uses direct period updating instead of weighted averaging.
 
 ---
+## 4. Verilog Implementation and Code Explanation
 
-## 4. Simulation Methodology
+The behavioural PLL model is implemented in Verilog using two main `always` blocks.
+
+### 4.1 Reference Clock Period Measurement
+
+```verilog
+always @(posedge REF) begin
+   if (lastedge > 0.0) begin
+      refpd = $realtime - lastedge;
+      period = refpd / 8.0;
+   end
+   lastedge = $realtime;
+end
+```
+
+- `posedge REF`: Triggers the block whenever the reference clock has a rising edge.
+- `$realtime`: Returns the current simulation time.
+- `lastedge`: Stores the time of the previous rising edge.
+- `refpd`: Calculates the time interval between consecutive REF rising edges.
+- `period = refpd / 8.0`: Sets the generated CLK period to one-eighth of the measured REF period.
+
+### 4.2 Generated Clock
+
+The generated clock is toggled using a delay based on the calculated period.
+
+```verilog
+always @(CLK or ENb_VCO) begin
+   if (ENb_VCO == 1'b1) begin
+      #(period / 2.0);
+      CLK <= (CLK === 1'b0);
+   end
+   else if (ENb_VCO == 1'b0) begin
+      CLK <= 1'b0;
+   end
+   else begin
+      CLK <= 1'bx;
+   end
+end
+```
+
+The generated clock toggles after half of the calculated period. Therefore, the complete clock period is determined by the measured REF period.
+
+### 4.3 Jitter Generation
+
+In the jitter testbench, random variations are introduced into the REF clock timing.
+
+```verilog
+rand_value = $urandom_range(0, 4000);
+jitter = (rand_value - 2000) / 100000.0;
+half_period = 141.665 * (1.0 + jitter);
+```
+
+- `$urandom_range`: Generates a random integer between 0 and 4000.
+- `jitter`: Produces a random timing variation between approximately -2% and +2%.
+- `half_period`: Applies this variation to the nominal REF half-period.
+
+After the frequency step at 30 µs, the nominal half-period changes to 113.332 ns, while the random jitter continues to be applied.
+
+## 5 Simulation Methodology
 
 The experiment uses Icarus Verilog for simulation and GTKWave for waveform analysis.
 
 The simulations are divided into three stages.
 
-### 4.1 Baseline Simulation
+### 5.1 Baseline Simulation
 
 The original testbench is used to observe the initial operation of the VSDBabySoC.
 
@@ -212,7 +270,7 @@ The following signals are monitored:
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/951caa77-1c44-49dd-b6f9-36cfa67db6de" />
 
 
-### 4.2 Frequency Step Simulation
+### 5.2 Frequency Step Simulation
 
 A separate testbench is used to increase the REF frequency by 25% after 30 µs.
 
@@ -226,7 +284,7 @@ The simulation is performed to observe:
 <img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/88507c8d-8d8e-4b99-a407-2dae735e0b6a" />
 
 
-### 4.3 Jitter Simulation
+### 5.3 Jitter Simulation
 
 Another testbench introduces random ±2% variation into every REF half-period.
 
@@ -244,7 +302,7 @@ The jitter experiment also retains the 30 µs frequency step so that the output 
 
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6a4c008b-16db-4dfe-ad6c-0380509fa62f" />
 
-## 5. Input Stimulus and Simulation Commands
+## 6. Input Stimulus and Simulation Commands
 
 ### Tools Used
 
@@ -327,12 +385,12 @@ gtkwave jitter_sim.vcd
 
 ---
 
-## 6. Simulation Evidence
+## 6.1 Simulation Evidence
 
 The following evidence should be included to demonstrate the simulation process and results.
 <img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/00640e16-deee-4ef7-8a09-bff62d557978" />
 
-### 6.1 Input Evidence
+### 6.2 Input Evidence
 
 Include screenshots showing:
 
@@ -341,7 +399,7 @@ Include screenshots showing:
 3. Jitter testbench showing the random ±2% variation.
 4. Compilation and simulation commands in the terminal.
 
-### 6.2 Output Evidence
+### 6.3 Output Evidence
 
 Include GTKWave screenshots showing:
 
@@ -386,8 +444,33 @@ The key observations are:
 The experiment highlights the importance of clock stability and timing behaviour in digital systems.
 
 ---
+## 9. Key Observations
 
-## 9. Conclusion
+### 9.1 Baseline Simulation
+
+- The REF clock maintains a constant frequency.
+- The generated CLK period settles at approximately 35.416 ns.
+- The CLK frequency is approximately eight times the REF frequency.
+
+### 9.2 Frequency-Step Simulation
+
+- A 25% increase in REF frequency is applied at 30 µs.
+- The REF period decreases from approximately 283.33 ns to 226.664 ns.
+- The generated CLK period changes from approximately 35.416 ns to 28.333 ns.
+- The generated CLK responds to the updated REF period.
+
+### 9.3 Jitter Simulation
+
+- Random timing variations of approximately ±2% are introduced into the REF clock half-periods.
+- These variations affect the measured REF period and consequently the generated CLK period.
+- Four selected post-step CLK periods ranged from 28,405 ps to 28,486 ps, giving an observed range of 81 ps.
+- This 81 ps value represents the range of the four measured samples, not the maximum possible jitter.
+
+### 9.4 Overall Observation
+
+The simulations demonstrate that the behavioural PLL model tracks changes in the reference clock period. Random variations in REF timing are also reflected in the generated CLK period because the current implementation directly updates the period without applying the optional smoothing equation.
+
+## 10. Conclusion
 
 The behavioural PLL simulation demonstrated the response to a 25% REF frequency increase and ±2% random REF jitter. The generated CLK period changed from approximately 35.416 ns to 28.333 ns, closely matching the theoretical prediction. The jitter simulation showed an observed peak-to-peak CLK period variation of 81 ps across four measured periods. The small differences between theoretical and simulated results arise from random REF edge variations and the timing behaviour of the Verilog model. The 0.99/0.01 smoothing equation would reduce cycle-to-cycle variations while slowing the frequency response.
 
