@@ -1,4 +1,4 @@
-# PLL Frequency Step and Jitter Analysis
+<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/5e8fce37-227a-49d8-9ae2-f47a714f29f9" /># PLL Frequency Step and Jitter Analysis
 
 ## 1. Introduction
 
@@ -8,12 +8,16 @@ The experiment is performed using the VSDBabySoC design and Verilog-based pre-sy
 
 The main objective is to understand how a change in the reference clock (REF) affects the generated clock (CLK), how timing variations propagate through the behavioural PLL model, and how a smoothing mechanism can influence the output clock response.
 
+<img width="1600" height="700" alt="image" src="https://github.com/user-attachments/assets/ea55667f-d50e-4b49-b332-4af90d09aa1e" />
+
+
 Two major experiments are performed:
 
 1. **Frequency Step Analysis:** The REF frequency is increased by 25% after 30 µs of simulation.
 2. **Jitter Analysis:** Random ±2% timing variations are introduced into the REF half-periods to observe their effect on the generated CLK.
 
 ---
+<img width="1539" height="1600" alt="image" src="https://github.com/user-attachments/assets/2c16ea66-5fdb-41cc-9b7a-6d6edd779c21" />
 
 ## 2. Theory and Technical Background
 
@@ -30,8 +34,11 @@ In practical digital systems, PLLs are commonly used for:
 - Generating different clock frequencies from a common reference.
 
 A conventional PLL consists of a phase detector, loop filter and voltage-controlled oscillator (VCO), arranged in a feedback system.
+In this project, a simplified behavioural PLL model is used.Unlike a complete physical PLL, this model does not explicitly
+implement a phase detector, charge pump or loop filter.
 
-In this project, a simplified behavioural PLL model is used to study clock-period tracking and timing variations through Verilog simulation.
+Instead, it measures the time between consecutive rising edges of the reference clock and uses this measurement to update the
+generated clock period.
 
 ### 2.2 Reference Clock and Output Clock Relationship
 
@@ -102,6 +109,9 @@ This explains why the output clock response depends on both the REF timing and t
 ---
 
 ## 3. Analysis and Answers
+
+<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/d3d6b476-8c44-4b30-8515-71d53b2cabfa" />
+
 
 ### Q1. What happens when the REF frequency is increased by 25%?
 
@@ -316,6 +326,7 @@ gtkwave jitter_sim.vcd
 ## 6. Simulation Evidence
 
 The following evidence should be included to demonstrate the simulation process and results.
+<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/00640e16-deee-4ef7-8a09-bff62d557978" />
 
 ### 6.1 Input Evidence
 
@@ -375,6 +386,8 @@ The experiment highlights the importance of clock stability and timing behaviour
 ## 9. Conclusion
 
 The behavioural PLL simulation demonstrated the response to a 25% REF frequency increase and ±2% random REF jitter. The generated CLK period changed from approximately 35.416 ns to 28.333 ns, closely matching the theoretical prediction. The jitter simulation showed an observed peak-to-peak CLK period variation of 81 ps across four measured periods. The small differences between theoretical and simulated results arise from random REF edge variations and the timing behaviour of the Verilog model. The 0.99/0.01 smoothing equation would reduce cycle-to-cycle variations while slowing the frequency response.
+
+<img width="1216" height="1600" alt="image" src="https://github.com/user-attachments/assets/bd629401-5e62-4ad1-9f36-8d08efe8219e" />
 
 ---
 
