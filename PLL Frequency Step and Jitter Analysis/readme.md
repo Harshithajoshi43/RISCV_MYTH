@@ -1,5 +1,3 @@
-<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/5e8fce37-227a-49d8-9ae2-f47a714f29f9" /># PLL Frequency Step and Jitter Analysis
-
 ## 1. Introduction
 
 This project investigates the behavioural response of a Phase-Locked Loop (PLL) model to changes in reference clock frequency and variations in reference clock timing.
