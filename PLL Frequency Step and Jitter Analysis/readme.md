@@ -304,18 +304,24 @@ cd output/jitter_sim
 Baseline waveform:
 
 ```bash
+iverilog -s vsdbabysoc_tb -o baseline_sim.out -DPRE_SYNTH_SIM testbench_baseline.v
+vvp baseline_sim.out
 gtkwave pre_synth_sim.vcd
 ```
 
 Frequency-step waveform:
 
 ```bash
+iverilog -s vsdbabysoc_tb_step -o step_sim.out -DPRE_SYNTH_SIM testbench_step.v
+vvp step_sim.out
 gtkwave step_sim.vcd
 ```
 
 Jitter waveform:
 
 ```bash
+iverilog -s vsdbabysoc_tb_jitter -o jitter_sim.out -DPRE_SYNTH_SIM testbench_jitter.v
+vvp jitter_sim.out
 gtkwave jitter_sim.vcd
 ```
 
