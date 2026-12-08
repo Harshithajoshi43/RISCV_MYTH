@@ -33,9 +33,13 @@ In practical digital systems, PLLs are commonly used for:
 - Reducing unwanted timing variations.
 - Generating different clock frequencies from a common reference.
 
+
 A conventional PLL consists of a phase detector, loop filter and voltage-controlled oscillator (VCO), arranged in a feedback system.
 In this project, a simplified behavioural PLL model is used.Unlike a complete physical PLL, this model does not explicitly
 implement a phase detector, charge pump or loop filter.
+
+
+<img width="1600" height="883" alt="image" src="https://github.com/user-attachments/assets/0c0b025f-3e7e-48e1-bea6-9fd26b2c689e" />
 
 Instead, it measures the time between consecutive rising edges of the reference clock and uses this measurement to update the
 generated clock period.
@@ -76,6 +80,9 @@ The generated CLK gradually reflects this new period because a clock transition 
 
 This experiment helps demonstrate the timing response of the behavioural PLL when the reference frequency changes.
 
+
+<img width="1280" height="418" alt="image" src="https://github.com/user-attachments/assets/299c0d84-a979-4f19-8e06-65afbd496b4e" />
+
 ### 2.4 What is Clock Jitter?
 
 Clock jitter refers to the variation in the timing of clock edges from their ideal or expected positions.
@@ -89,6 +96,9 @@ The half-period is varied independently for each clock transition.
 The behavioural PLL measures the time between consecutive REF rising edges. Since each full REF period is made up of two independently varied half-periods, the measured period can change from cycle to cycle.
 
 The output CLK period therefore also varies because it is calculated directly from the measured REF period.
+
+<img width="1280" height="480" alt="image" src="https://github.com/user-attachments/assets/7fabe934-301f-4ecf-b6cf-b4d201f04a64" />
+
 
 ### 2.5 How Does REF Jitter Affect CLK?
 
