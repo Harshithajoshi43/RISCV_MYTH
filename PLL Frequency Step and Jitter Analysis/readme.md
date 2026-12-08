@@ -6,7 +6,9 @@ The experiment is performed using the VSDBabySoC design and Verilog-based pre-sy
 
 The main objective is to understand how a change in the reference clock (REF) affects the generated clock (CLK), how timing variations propagate through the behavioural PLL model, and how a smoothing mechanism can influence the output clock response.
 
-<img width="1600" height="700" alt="image" src="https://github.com/user-attachments/assets/ea55667f-d50e-4b49-b332-4af90d09aa1e" />
+### Block Diagram
+
+<img width="1280" height="489" alt="image" src="https://github.com/user-attachments/assets/9b2d8b5e-0c1b-4da1-808e-ea7afe3247ec" />
 
 
 Two major experiments are performed:
