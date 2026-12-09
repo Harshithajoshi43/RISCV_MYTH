@@ -147,59 +147,6 @@ The updated period is used for subsequent clock transitions.
 
 Therefore, the output CLK responds to the frequency step with a small timing delay rather than changing instantaneously at the exact moment of the REF frequency change.
 
-### Q3. Does the REF jitter pass through the behavioural PLL?
-
-Yes.
-
-The model directly measures the REF period and divides it by 8 to calculate the CLK period.
-
-Since the REF period changes due to the independently generated random timing variations, the calculated CLK period also changes.
-
-The output period variation is scaled by the division factor of 8.
-
-Therefore, the behavioural model does not completely eliminate the input timing variations.
-
-### Q4. Does the PLL amplify or filter the input jitter?
-
-In the current implementation, the behavioural PLL does not contain an active smoothing mechanism.
-
-It directly updates the period using:
-
-`period = refpd / 8.0`
-
-Consequently, the measured REF period variations are transferred to the generated CLK period with a scaling factor of 1/8.
-
-This is different from a practical PLL, where the loop bandwidth and filtering characteristics determine how much input jitter is transferred to the output.
-
-The current model is useful for studying direct period tracking, but it does not represent the complete noise-filtering behaviour of a physical PLL.
-
-### Q5. What is the purpose of the 0.99/0.01 smoothing equation?
-
-The original behavioural PLL model contains the following alternative period update equation:
-
-`period = (0.99 * period) + (0.01 * (refpd / 8.0));`
-
-This equation is a weighted average of the previous output period and the newly measured period.
-
-- 0.99 represents the contribution from the previous period.
-- 0.01 represents the contribution from the newly calculated period.
-
-The equation acts as a first-order smoothing mechanism.
-
-Since most of the weight is assigned to the previous period, sudden changes in the measured REF period have a smaller immediate effect on the output period.
-
-**Advantages:**
-
-- Reduces the effect of sudden cycle-to-cycle period variations.
-- Produces a smoother output period.
-- Prevents the output period from following every small input variation immediately.
-
-**Disadvantage:**
-
-- The response to a sudden frequency change becomes slower.
-- The output takes multiple reference clock cycles to approach the new target period.
-
-In the current experiment, this smoothing equation is commented out. Therefore, the simulation uses direct period updating instead of weighted averaging.
 
 ---
 ## 4. Verilog Implementation and Code Explanation
