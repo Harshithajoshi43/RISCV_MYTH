@@ -120,7 +120,6 @@ This explains why the output clock response depends on both the REF timing and t
 
 ## 3. Analysis and Answers
 
-<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/d3d6b476-8c44-4b30-8515-71d53b2cabfa" />
 
 
 ### Q1. What happens when the REF frequency is increased by 25%?
@@ -300,8 +299,11 @@ src/module/testbench_jitter.v \
 -I output/compiled_tlv
 ```
 
-### Running the Simulations
 
+### Prediction and Calculations
+<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/d3d6b476-8c44-4b30-8515-71d53b2cabfa" />
+
+### Running the Simulations
 Frequency-step simulation:
 
 ```bash
