@@ -246,9 +246,11 @@ The pre-synthesis and post-synthesis simulations are used to check functional co
 The multi-corner STA analysis provides insight into the timing behaviour of the design under different PVT conditions. Comparing the reference and custom constraints demonstrates how clock period and uncertainty affect setup and hold timing.
 
 The detailed analysis of the selected slow corner provides a closer understanding of the critical setup and hold paths, including the contribution of individual standard cells and their associated delays.
-
 The project also highlights the difference between setup and hold timing requirements and why both must be considered during digital design and implementation.
+
+
 <img width="713" height="609" alt="image" src="https://github.com/user-attachments/assets/7bd978eb-b8be-41a1-b4c7-b8aac104e6f7" />
+
 
 ## References
 
