@@ -176,6 +176,8 @@ They also help identify corners with setup violations and observe how the timing
 ### Worst Setup Slack Comparison
 
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/962ab450-fece-4e7b-9aa2-905d9221547f" />
+### Hand drawn graph
+
 
 
 ### Worst Hold Slack Comparison
