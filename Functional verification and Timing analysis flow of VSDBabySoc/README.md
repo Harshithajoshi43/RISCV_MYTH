@@ -42,6 +42,11 @@ The main objectives are:
 - Analyse the worst setup and hold paths at the selected slow corner.
 - Understand the timing implications for real silicon.
 
+### Block diagram of GLS + STA FLow
+<img width="1102" height="716" alt="image" src="https://github.com/user-attachments/assets/3d4a65b6-cad3-44af-add5-9ee544b6a92c" />
+### Prediction Timing before custom STA
+<img width="1166" height="720" alt="image" src="https://github.com/user-attachments/assets/2aa93b12-214f-4d59-b776-e3ba9af3927f" />
+
 ## 4. Functional Verification – Pre-Synthesis Simulation
 
 The first stage is functional verification of the RTL design.
@@ -135,9 +140,6 @@ The following timing metrics are collected for each corner:
 
 These metrics help identify timing violations and understand how the design behaves under different process, voltage and temperature conditions.
 
-### Reference STA Reports
-
-<!-- Insert relevant reference STA report screenshots or handwritten observations here. -->
 
 ## 8. Custom Timing Constraints and Multi-Corner STA
 
@@ -155,9 +157,6 @@ The synthesized netlist is again evaluated across all 13 PVT corners.
 
 The same four timing metrics are collected so that the reference and custom configurations can be compared under identical design and library conditions.
 
-### Custom STA Reports
-
-<!-- Insert relevant custom STA report screenshots or handwritten observations here. -->
 
 ## 9. Reference and Custom Timing Comparison
 
@@ -216,18 +215,23 @@ The reports include information such as:
 - Fanout.
 
 The detailed reports help identify which parts of the synthesized design contribute to the worst timing paths.
+### Setup slack prediction
+<img width="1232" height="570" alt="image" src="https://github.com/user-attachments/assets/facf85d6-b9c6-477f-851a-91c44aecd13f" />
+
+### Hold slack prediction
+<img width="1224" height="525" alt="image" src="https://github.com/user-attachments/assets/a9574092-73a1-409a-a9ff-87d0bcb5afff" />
 
 ### Worst Setup Path
 
-<!-- Insert your handwritten worst setup timing path diagram here. -->
+<img width="680" height="1027" alt="image" src="https://github.com/user-attachments/assets/70ea75d2-93b8-40ee-bd5a-a95a148e011e" />
 
 ### Worst Hold Path
 
-<!-- Insert your handwritten worst hold timing path diagram here. -->
+<img width="680" height="893" alt="image" src="https://github.com/user-attachments/assets/6eaa49ac-6e91-44bb-8e38-18e2c440d801" />
 
-### Timing Report Observations
+### Think and answer
+<img width="717" height="947" alt="image" src="https://github.com/user-attachments/assets/23ba83a1-65a1-4154-aefe-85ecd818d170" />
 
-<!-- Insert your handwritten observations from the OpenSTA max-delay and min-delay reports here. -->
 
 ## 11. Analysis and Conclusion
 
@@ -240,6 +244,7 @@ The multi-corner STA analysis provides insight into the timing behaviour of the 
 The detailed analysis of the selected slow corner provides a closer understanding of the critical setup and hold paths, including the contribution of individual standard cells and their associated delays.
 
 The project also highlights the difference between setup and hold timing requirements and why both must be considered during digital design and implementation.
+<img width="713" height="609" alt="image" src="https://github.com/user-attachments/assets/7bd978eb-b8be-41a1-b4c7-b8aac104e6f7" />
 
 ## References
 
