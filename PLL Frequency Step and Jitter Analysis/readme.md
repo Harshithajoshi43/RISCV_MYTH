@@ -431,6 +431,10 @@ The experiment highlights the importance of clock stability and timing behaviour
 
 The simulations demonstrate that the behavioural PLL model tracks changes in the reference clock period. Random variations in REF timing are also reflected in the generated CLK period because the current implementation directly updates the period without applying the optional smoothing equation.
 
+### 9.5 Think and answer
+<img width="793" height="698" alt="image" src="https://github.com/user-attachments/assets/c20500bd-41ae-4a56-b2ae-311a89dd5906" />
+
+
 ## 10. Conclusion
 
 The behavioural PLL simulation demonstrated the response to a 25% REF frequency increase and ±2% random REF jitter. The generated CLK period changed from approximately 35.416 ns to 28.333 ns, closely matching the theoretical prediction. The jitter simulation showed an observed peak-to-peak CLK period variation of 81 ps across four measured periods. The small differences between theoretical and simulated results arise from random REF edge variations and the timing behaviour of the Verilog model. The 0.99/0.01 smoothing equation would reduce cycle-to-cycle variations while slowing the frequency response.
