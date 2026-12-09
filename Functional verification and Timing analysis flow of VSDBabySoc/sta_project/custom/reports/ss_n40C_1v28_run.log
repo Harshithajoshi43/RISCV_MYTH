@@ -1,0 +1,22 @@
+OpenSTA 3.2.0 499e6e723c Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+==================================
+Running Custom STA: ss_n40C_1v28
+==================================
+Warning: There are 6 input ports missing set_input_delay.
+  ENb_CP
+  ENb_VCO
+  REF
+  VCO_IN
+  VREFH
+  reset
+Warning: There is 1 output port missing set_output_delay.
+  OUT
+Warning: There are 2 unconstrained endpoints.
+  OUT
+  _11416_/D
+Custom STA completed for ss_n40C_1v28
