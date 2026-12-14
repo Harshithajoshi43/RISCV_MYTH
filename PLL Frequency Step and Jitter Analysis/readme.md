@@ -118,36 +118,51 @@ This explains why the output clock response depends on both the REF timing and t
 
 ---
 
-## 3. Analysis and Answers
+## 3. Project Workflow and Experimental Approach
 
+This project investigates the behaviour of the VSDBabySoC behavioural PLL under three operating conditions: normal clock operation, a sudden reference-frequency change, and reference-clock timing variations.
 
+The complete experiment is divided into the following stages.
 
-### Q1. What happens when the REF frequency is increased by 25%?
+### 3.1 Baseline Operation
 
-When the REF frequency increases by 25%, its period decreases.
+The original VSDBabySoC design is simulated before introducing any changes.
 
-The behavioural PLL detects the new REF period at the next rising edge and updates the output CLK period using:
+The baseline simulation establishes the normal relationship between the reference clock (REF) and the generated clock (CLK). Important SoC signals, including reset, RV_TO_DAC[9:0] and OUT, are also monitored to verify the design's operation.
 
-`period = refpd / 8.0`
+### 3.2 Reference Frequency Step
 
-As a result, the output CLK period decreases and its frequency increases.
+A separate testbench modifies the reference clock stimulus at 30 µs by increasing its frequency by 25%.
 
-The simulation demonstrates this change through the reduction in the time interval between consecutive CLK rising edges.
+The behavioural PLL measures the new REF period and recalculates the output CLK period.
 
-### Q2. Does the output CLK change immediately at the 30 µs frequency step?
+This experiment helps examine how quickly the generated clock responds to a change in its reference frequency and how previously scheduled clock transitions affect the response.
 
-No. The new output period is calculated when the next rising edge of REF occurs.
+### 3.3 Reference Clock Jitter
 
-However, the behavioural model uses a delay statement to schedule CLK transitions.
+The jitter experiment introduces random timing variations of ±2% into each REF half-period.
 
-If a CLK transition is already scheduled, changing the value of `period` does not interrupt that pending delay.
+This creates a reference clock whose consecutive periods are not perfectly uniform.
 
-The updated period is used for subsequent clock transitions.
+The behavioural PLL measures these variations and uses them to calculate the output clock period. The resulting CLK waveform is analysed to understand how reference-clock timing variations propagate through the model.
 
-Therefore, the output CLK responds to the frequency step with a small timing delay rather than changing instantaneously at the exact moment of the REF frequency change.
+### 3.4 Smoothed PLL Model
 
+An additional version of the behavioural PLL is implemented using a weighted period update.
 
+Instead of directly replacing the previous output period with every newly measured target period, the model combines the previous period and the new target period using weights of 0.99 and 0.01.
+
+This experiment investigates the effect of smoothing on output clock stability and frequency-step response.
+
+### 3.5 Comparative Analysis
+
+The original and smoothed models are evaluated using the same settled measurement window.
+
+Their output clock periods are analysed using VCD-based Python measurements. Mean period, minimum period, maximum period, peak-to-peak variation and RMS period jitter are calculated.
+
+The results are used to compare the effect of weighted averaging on clock-period variation and to understand the trade-off between reduced jitter and slower frequency response.
 ---
+
 ## 4. Verilog Implementation and Code Explanation
 
 The behavioural PLL model is implemented in Verilog using two main `always` blocks.
