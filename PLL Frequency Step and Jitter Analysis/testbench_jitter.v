@@ -95,7 +95,7 @@ module vsdbabysoc_tb_jitter;
 
    // End simulation at 85 us
    initial begin
-      #85000;
+      #150000;;
       $finish;
    end
 

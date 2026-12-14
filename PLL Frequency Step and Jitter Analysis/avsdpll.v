@@ -9,7 +9,7 @@ module avsdpll (
 
    initial begin
       lastedge = 0.0;
-      period = 25.0; // 25ns period = 40MHz
+      period = 35.41625;
       CLK <= 0;
    end
 
@@ -32,8 +32,7 @@ module avsdpll (
       if (lastedge > 0.0) begin
          refpd = $realtime - lastedge;
          // Adjust period towards 1/8 the reference period
-         //period = (0.99 * period) + (0.01 * (refpd / 8.0));
-         period =  (refpd / 8.0) ;
+         period = (0.99 * period) + (0.01 * (refpd / 8.0));
       end
       lastedge = $realtime;
    end
