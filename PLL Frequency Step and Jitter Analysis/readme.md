@@ -241,6 +241,28 @@ The simulation is performed to observe:
 
 <img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/88507c8d-8d8e-4b99-a407-2dae735e0b6a" />
 
+#### Measured Frequency-Step Results
+
+The CLK period was measured by extracting consecutive rising-edge timestamps from the generated VCD waveform.
+
+| Measurement | Theoretical Value | Measured Value |
+|---|---:|---:|
+| Baseline CLK period | 35.41625 ns | 35.416 ns |
+| Transition CLK period | 27.752125 ns | 27.752 ns |
+| New steady-state CLK period | 28.333 ns | 28.334 ns |
+
+**Observation:**
+
+Before the frequency step, the generated CLK period was approximately 35.416 ns.
+
+After the 25% increase in REF frequency, the generated CLK period settled at approximately 28.334 ns.
+
+An intermediate CLK period of 27.752 ns was also observed during the transition. This occurred because the REF toggle forced at 30 µs created a shortened half-cycle. The PLL measured the interval between the surrounding REF rising edges and temporarily calculated a CLK period of approximately 27.752 ns.
+
+Once the next complete REF period was measured, the CLK period settled to approximately 28.334 ns.
+
+**Measured waveform evidence:**
+
 
 ### 5.3 Jitter Simulation
 
@@ -362,16 +384,60 @@ Include screenshots showing:
 
 ### 6.3 Output Evidence
 
-Include GTKWave screenshots showing:
 
-1. Baseline REF and CLK waveforms.
-2. Frequency-step waveform before and after 30 µs.
-3. Jitter waveform showing variations in REF and CLK.
-4. The selected CLK rising-edge measurements used for the jitter analysis.
 
-These screenshots provide visual evidence of the input stimulus and the resulting output behaviour.
+### 6.3 Output Evidence
 
----
+### 6.3 Output Evidence
+
+The simulation outputs were verified using GTKWave and Python-based analysis of the generated VCD files.
+
+**1. Baseline Simulation**
+
+The baseline waveform confirms that the CLK period settles at approximately 35.416 ns.
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/951caa77-1c44-49dd-b6f9-36cfa67db6de" />
+
+
+**2. Frequency-Step Simulation**
+
+The frequency-step waveform shows the CLK response before and after the REF frequency transition at 30 µs.
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/88507c8d-8d8e-4b99-a407-2dae735e0b6a" />
+
+
+**3. CLK Period Measurement Using Python**
+
+A Python script was used to extract consecutive CLK rising-edge timestamps from the VCD file and calculate the corresponding CLK periods.
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/68409e7e-86ec-4345-bca9-8d7571b5fdad" />
+
+
+The measured results are:
+
+| Measurement | CLK Period |
+|---|---:|
+| Baseline | 35.416 ns |
+| Transition | 27.752 ns |
+| New steady state | 28.334 ns |
+
+**4. CLK Jitter Measurement Using Python**
+
+The CLK period variation was analysed using Python by extracting consecutive rising-edge timestamps from `jitter_sim.vcd`.
+
+The following parameters were measured before and after the REF frequency step:
+
+| Parameter | Before REF Step | After REF Step |
+|---|---:|---:|
+| Mean CLK period | 35432.35 ps | 28348.01 ps |
+| Minimum period | 34784 ps | 27784 ps |
+| Maximum period | 36058 ps | 28876 ps |
+| Peak-to-peak variation | 1274 ps | 1092 ps |
+| RMS period jitter | 275.93 ps | 232.43 ps |
+
+The RMS period jitter was calculated as the root-mean-square deviation of the measured CLK periods from their respective mean values.
+
+These measurements represent the original, unsmoothed PLL model.
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/1621b3e3-2f94-4172-a3d0-fc3935da86ba" />
 
 ## 7. Project Files
 
