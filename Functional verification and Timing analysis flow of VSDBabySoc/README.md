@@ -99,7 +99,7 @@ The pre-synthesis and post-synthesis waveforms are compared at the specified che
 The following signals are inspected:
 
 - Processor-generated digital data (`RV_DAC` in the pre-synthesis waveform).
-- Corresponding DAC input data (`uut.dac.D[9:0]` in the post-synthesis waveform).
+- Corresponding synthesized digital data (\core.OUT [9:0] in the GLS waveform).
 - DAC enable signal.
 - Top-level output (`OUT`).
 
@@ -246,6 +246,10 @@ The detailed reports help identify which parts of the synthesized design contrib
 
 ### Think and answer
 <img width="717" height="947" alt="image" src="https://github.com/user-attachments/assets/23ba83a1-65a1-4154-aefe-85ecd818d170" />
+
+**Additional STA result across all 13 PVT corners:**
+
+The smallest custom hold slack across all 13 PVT corners is **+0.146 ns at `ff_100C_1v95`**. This is still positive, indicating that hold timing is satisfied across the analyzed corners. The worst setup slack remains **−21.357 ns at `ss_n40C_1v44`**, making setup timing the more immediate concern.
 
 
 ## 11. Analysis and Conclusion
