@@ -148,11 +148,25 @@ The behavioural PLL measures these variations and uses them to calculate the out
 
 ### 3.4 Smoothed PLL Model
 
-An additional version of the behavioural PLL is implemented using a weighted period update.
+In the original PLL model, the output clock period is updated directly using the measured reference clock period. This makes the generated clock sensitive to variations in the reference clock timing.
 
-Instead of directly replacing the previous output period with every newly measured target period, the model combines the previous period and the new target period using weights of 0.99 and 0.01.
+To reduce the effect of these variations, a weighted averaging technique is introduced in the smoothed model. Instead of immediately replacing the previous output period, the model updates it using 99% of the previous period and 1% of the newly calculated period.
 
-This experiment investigates the effect of smoothing on output clock stability and frequency-step response.
+This allows the output clock period to change gradually, reducing cycle-to-cycle variation. However, the smoothing process also makes the frequency response slower when the reference frequency changes.
+
+The weighted period update is implemented as:
+
+```verilog
+period = (0.99 * period) + (0.01 * (refpd / 8.0));
+```
+
+**Handwritten Explanation:**
+
+The handwritten notes below explain why smoothing is introduced, how the 0.99/0.01 weighted update works, and its effect on jitter and frequency response.
+
+<img width="1080" height="1576" alt="image" src="https://github.com/user-attachments/assets/f73b2d8e-2196-42b5-b6ef-fcb705dbca20" />
+
+
 
 ### 3.5 Comparative Analysis
 
@@ -205,8 +219,24 @@ end
 ```
 
 The generated clock toggles after half of the calculated period. Therefore, the complete clock period is determined by the measured REF period.
+### 4.3 Smoothed PLL Period Update
 
-### 4.3 Jitter Generation
+To reduce cycle-to-cycle variations in the generated clock period, a weighted averaging mechanism is implemented in the behavioural PLL model.
+
+```verilog
+period = (0.99 * period) + (0.01 * (refpd / 8.0));
+```
+
+The update combines 99% of the previous output period with 1% of the newly calculated target period.
+
+- `period`: Previous output clock period.
+- `refpd / 8.0`: Newly calculated target CLK period.
+- `0.99`: Weight assigned to the previous period.
+- `0.01`: Weight assigned to the new target period.
+
+This first-order smoothing mechanism reduces sudden period variations. However, because only 1% of the difference is applied at each REF update, the output takes longer to settle after a frequency step.
+
+### 4.4 Jitter Generation
 
 In the jitter testbench, random variations are introduced into the REF clock timing.
 
@@ -296,6 +326,18 @@ The jitter experiment also retains the 30 µs frequency step so that the output 
 ---
 
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6a4c008b-16db-4dfe-ad6c-0380509fa62f" />
+
+### 5.4 Smoothed PLL Simulation
+
+The smoothed PLL model was simulated using the modified `avsdpll.v` behavioural model and `testbench_jitter.v` testbench.
+
+The same reference frequency step and ±2% reference clock jitter stimulus were applied to evaluate the effect of weighted averaging on the generated clock.
+
+The simulation duration was extended to 150 µs to allow the smoothed output clock period to approach its new steady-state value after the frequency step.
+
+The generated CLK waveform was then analysed using GTKWave, and VCD-based Python measurements were performed over the settled interval of 140–145 µs.
+
+These measurements were used to evaluate the mean period, minimum period, maximum period, peak-to-peak variation and RMS period jitter.
 
 ## 6. Input Stimulus and Simulation Commands
 
@@ -399,12 +441,6 @@ Include screenshots showing:
 
 ### 6.3 Output Evidence
 
-
-
-### 6.3 Output Evidence
-
-### 6.3 Output Evidence
-
 The simulation outputs were verified using GTKWave and Python-based analysis of the generated VCD files.
 
 **1. Baseline Simulation**
@@ -454,6 +490,60 @@ These measurements represent the original, unsmoothed PLL model.
 
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/1621b3e3-2f94-4172-a3d0-fc3935da86ba" />
 
+### 6.4 Smoothed PLL Model – Simulation Results
+
+The smoothed PLL model was evaluated using the weighted averaging mechanism implemented in `avsdpll.v`. The same 25% reference frequency step and ±2% random reference clock jitter stimulus were applied.
+
+The simulation was extended to 150 µs to observe the output clock after it approached its new steady-state condition.
+
+The generated CLK waveform was inspected using GTKWave. Since the original and smoothed models operate at nearly the same frequency, their differences may not be easily distinguishable at a broad waveform scale. Therefore, detailed period measurements were also performed using Python scripts on the generated VCD files.
+
+**Original Model Waveform** and *Smoothed Model Waveform**
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/087baa91-f125-44ca-adf9-1082dbf38687" />
+### 6.5 Original vs Smoothed Jitter Comparison
+
+To evaluate the effectiveness of weighted averaging, the original and smoothed PLL models were compared over the same settled measurement interval of 140–145 µs.
+
+Python-based VCD analysis was used to calculate the mean, minimum, maximum, peak-to-peak variation and RMS period jitter.
+
+| Measurement | Original Model | Smoothed Model |
+|---|---:|---:|
+| Mean period | 28269.34 ps | 28382.28 ps |
+| Minimum period | 27858 ps | 28370 ps |
+| Maximum period | 28620 ps | 28394 ps |
+| Peak-to-peak variation | 762 ps | 24 ps |
+| RMS period jitter | 243.71 ps | 5.18 ps |
+
+**1. Original Model – Python Jitter Measurement**
+
+The original PLL model was analysed over the settled interval of 140–145 µs.
+
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/ff7d8069-c37a-4c7b-8b84-3d6c647f16ab" />
+
+
+**2. Smoothed Model – Python Jitter Measurement**
+
+The smoothed PLL model was analysed over the same 140–145 µs interval to ensure a fair comparison.
+
+[UPLOAD SMOOTHED MODEL PYTHON SCREENSHOT HERE]
+
+**3. Handwritten RMS Jitter Reduction Calculation**
+
+The percentage reduction in RMS period jitter was calculated using:
+
+RMS Jitter Reduction (%) = 
+((Original RMS Jitter - Smoothed RMS Jitter) / Original RMS Jitter) × 100
+
+= ((243.71 - 5.18) / 243.71) × 100
+
+= 97.87%
+
+[UPLOAD HANDWRITTEN RMS JITTER REDUCTION PAGE HERE]
+
+The smoothed model showed a significant reduction in period variation. The measured RMS period jitter decreased from 243.71 ps to 5.18 ps, corresponding to an approximately 97.87% reduction.
+
+This demonstrates that weighted averaging reduces the effect of reference clock variations on the generated clock period. However, the smoothing mechanism also introduces a slower response to changes in the reference frequency.
 ## 7. Project Files
 
 The following files are included in this project:
