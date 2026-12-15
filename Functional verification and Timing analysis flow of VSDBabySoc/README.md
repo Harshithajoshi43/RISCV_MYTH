@@ -109,11 +109,6 @@ The comparison is performed after reset has settled. Differences during startup 
 
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/e140c6bf-7d9c-47fd-afd1-0c5978fa3b76" />
 
-### Pre-Synthesis and Post-Synthesis Comparison
-
-<!-- Insert your handwritten comparison notes or annotated waveform screenshot here. -->
-
-Both RTL and gate-level simulations were inspected at the same checkpoint of **40.67 µs**.
 
 | Signal | RTL Simulation | Gate-Level Simulation |
 |---|---|---|
