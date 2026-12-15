@@ -85,9 +85,6 @@ The synthesized netlist represents the hardware implementation of the RTL design
 
 This netlist is subsequently used for gate-level simulation and static timing analysis.
 
-### Synthesis Output
-
-<!-- Insert your relevant synthesis terminal output or handwritten synthesis notes here. -->
 
 ## 6. Post-Synthesis Gate-Level Simulation
 
@@ -116,8 +113,22 @@ The comparison is performed after reset has settled. Differences during startup 
 
 <!-- Insert your handwritten comparison notes or annotated waveform screenshot here. -->
 
-**Observation:**  
-The digital data and enable behaviour are checked between the RTL and synthesized implementations. The top-level output is also compared to verify functional consistency.
+Both RTL and gate-level simulations were inspected at the same checkpoint of **40.67 µs**.
+
+| Signal | RTL Simulation | Gate-Level Simulation |
+|---|---|---|
+| Digital data (`RV_TO_DAC` / `core.OUT`) | `0x15F` | `0x15F` |
+| DAC Enable | `1` | `1` |
+| Top-level `OUT` | `0` | `0` |
+| Internal DAC analogue output | `0.3431085` | `0.3431085` |
+
+The digital output data, DAC enable signal and top-level output match between the two simulations at the selected checkpoint.
+
+**Startup Differences Between RTL and GLS**
+
+During startup, RTL and gate-level simulations may show unknown (`X`) values because some registers and internal signals are not initialized immediately. Differences can also occur due to reset propagation and the behaviour of standard-cell simulation models.
+
+Therefore, the comparison is performed after reset has settled. At 40.67 µs, both simulations produce matching values, confirming functional consistency at the selected checkpoint.
 
 ## 7. Static Timing Analysis – Reference Constraints
 
