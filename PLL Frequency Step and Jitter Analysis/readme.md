@@ -522,29 +522,40 @@ The original PLL model was analysed over the settled interval of 140–145 µs.
 
 <img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/ff7d8069-c37a-4c7b-8b84-3d6c647f16ab" />
 
-
 **2. Smoothed Model – Python Jitter Measurement**
 
-The smoothed PLL model was analysed over the same 140–145 µs interval to ensure a fair comparison.
+The smoothed PLL model was analysed over the same 140–145 µs settled interval to ensure a fair comparison.
 
-[UPLOAD SMOOTHED MODEL PYTHON SCREENSHOT HERE]
+The measured results were:
+
+- Mean period: 28382.28 ps
+- Minimum period: 28370 ps
+- Maximum period: 28394 ps
+- Peak-to-peak variation: 24 ps
+- RMS period jitter: 5.18 ps
+
+These measurements show that weighted averaging significantly reduces cycle-to-cycle CLK period variation.
 
 **3. Handwritten RMS Jitter Reduction Calculation**
 
 The percentage reduction in RMS period jitter was calculated using:
 
-RMS Jitter Reduction (%) = 
-((Original RMS Jitter - Smoothed RMS Jitter) / Original RMS Jitter) × 100
+\[
+\text{RMS Jitter Reduction (\%)} =
+\frac{\text{Original RMS Jitter}-\text{Smoothed RMS Jitter}}
+{\text{Original RMS Jitter}}\times100
+\]
 
-= ((243.71 - 5.18) / 243.71) × 100
+\[
+=\frac{243.71-5.18}{243.71}\times100
+\]
 
-= 97.87%
+\[
+=97.87\%
+\]
 
-[UPLOAD HANDWRITTEN RMS JITTER REDUCTION PAGE HERE]
+<img width="1080" height="1296" alt="image" src="https://github.com/user-attachments/assets/8d140a6e-0718-47b4-80d0-4ddb4b76fb41" />
 
-The smoothed model showed a significant reduction in period variation. The measured RMS period jitter decreased from 243.71 ps to 5.18 ps, corresponding to an approximately 97.87% reduction.
-
-This demonstrates that weighted averaging reduces the effect of reference clock variations on the generated clock period. However, the smoothing mechanism also introduces a slower response to changes in the reference frequency.
 ## 7. Project Files
 
 The following files are included in this project:
@@ -552,15 +563,16 @@ The following files are included in this project:
 | File Name | Description |
 |---|---|
 | `readme.md` | Project documentation |
-| `avsdpll.v` | Behavioural PLL model |
-| `avsdpll_baseline.v` | Baseline PLL model copy |
+| `avsdpll.v` | Behavioural PLL model with weighted period averaging |
+| `avsdpll_baseline.v` | Original baseline PLL model |
 | `avsddac.v` | DAC behavioural model |
 | `clk_gate.v` | Clock-gating module |
 | `rvmyth.v` | Generated RISC-V processor RTL |
 | `vsdbabysoc.v` | VSDBabySoC top-level module |
 | `testbench_baseline.v` | Baseline simulation testbench |
 | `testbench_step.v` | Frequency-step simulation testbench |
-| `testbench_jitter.v` | Jitter simulation testbench |
+| `testbench_jitter.v` | Smoothed PLL jitter simulation testbench |
+| `testbench_jitter_original.v` | Original PLL jitter comparison testbench |
 
 ## 8. References and Observations
 
@@ -568,15 +580,15 @@ The experiment demonstrates the relationship between reference clock frequency, 
 
 The key observations are:
 
-- Increasing REF frequency reduces the REF period.
-- The behavioural PLL updates the CLK period based on the newly measured REF period.
+- Increasing REF frequency reduces the REF clock period.
+- The behavioural PLL updates its output CLK period based on the measured REF period.
 - Random REF timing variations produce variations in the generated CLK period.
-- Direct period updating allows the output to track input variations.
-- Weighted averaging can reduce the effect of sudden period changes, but slows down the response to a frequency step.
+- The original model directly updates its output period, allowing it to track REF variations.
+- Weighted averaging reduces cycle-to-cycle period variations by filtering sudden changes in the measured REF period.
+- The smoothing mechanism also introduces a slower response to frequency changes.
 
-The experiment highlights the importance of clock stability and timing behaviour in digital systems.
+The experiment highlights the importance of clock stability, jitter analysis and timing behaviour in digital systems.
 
----
 ## 9. Key Observations
 
 ### 9.1 Baseline Simulation
@@ -609,7 +621,19 @@ The simulations demonstrate that the behavioural PLL model tracks changes in the
 
 ## 10. Conclusion
 
-The behavioural PLL simulation demonstrated the response to a 25% REF frequency increase and ±2% random REF jitter. The generated CLK period changed from approximately 35.416 ns to 28.333 ns, closely matching the theoretical prediction. The jitter simulation showed an observed peak-to-peak CLK period variation of 81 ps across four measured periods. The small differences between theoretical and simulated results arise from random REF edge variations and the timing behaviour of the Verilog model. The 0.99/0.01 smoothing equation would reduce cycle-to-cycle variations while slowing the frequency response.
+The behavioural PLL simulation demonstrated the response to a 25% REF frequency increase and ±2% random REF jitter.
+
+The generated CLK period changed from approximately 35.416 ns to 28.333 ns following the reference frequency step, closely matching the theoretical prediction.
+
+The original PLL model showed measurable output period variations due to random reference clock timing changes. To study jitter reduction, a weighted averaging mechanism using the 0.99/0.01 equation was implemented.
+
+Over the same settled measurement interval of 140–145 µs, the original model showed an RMS period jitter of 243.71 ps, while the smoothed model showed 5.18 ps. This corresponds to an approximately 97.87% reduction.
+
+The experiment demonstrates that weighted averaging can significantly reduce output clock period variations, although it introduces a slower response to changes in the reference frequency.
+
+Overall, the project provided practical insight into PLL frequency tracking, clock jitter measurement and the trade-off between clock stability and response time.
+
+---
 
 <img width="1216" height="1600" alt="image" src="https://github.com/user-attachments/assets/bd629401-5e62-4ad1-9f36-8d08efe8219e" />
 
