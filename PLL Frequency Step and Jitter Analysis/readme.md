@@ -101,8 +101,9 @@ The output CLK period therefore also varies because it is calculated directly fr
 
 
 ### 2.5 How Does REF Jitter Affect CLK?
+In the original PLL model, the output clock period is calculated directly using the measured REF period, without additional filtering. The smoothed implementation applies weighted averaging to reduce cycle-to-cycle variations in the output clock period.
 
-The behavioural model directly calculates the output clock period using:
+
 
 `period = refpd / 8.0`
 
@@ -180,7 +181,7 @@ The results are used to compare the effect of weighted averaging on clock-period
 ## 4. Verilog Implementation and Code Explanation
 
 The behavioural PLL model is implemented in Verilog using two main `always` blocks.
-
+The following code represents the original, unsmoothed PLL implementation in `avsdpll_baseline.v`.
 ### 4.1 Reference Clock Period Measurement
 
 ```verilog
@@ -613,7 +614,7 @@ The experiment highlights the importance of clock stability, jitter analysis and
 
 ### 9.4 Overall Observation
 
-The simulations demonstrate that the behavioural PLL model tracks changes in the reference clock period. Random variations in REF timing are also reflected in the generated CLK period because the current implementation directly updates the period without applying the optional smoothing equation.
+The simulations demonstrate that the behavioural PLL model tracks changes in the reference clock period. Random variations in REF timing are also reflected in the generated CLK period because the original model directly updates the output period using each measured REF period. In contrast, the smoothed model uses weighted averaging to reduce the effect of REF timing variations. This reduces cycle-to-cycle jitter but introduces a slower response to frequency changes.
 
 ### 9.5 Think and answer
 <img width="793" height="698" alt="image" src="https://github.com/user-attachments/assets/c20500bd-41ae-4a56-b2ae-311a89dd5906" />
