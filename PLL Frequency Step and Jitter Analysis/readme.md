@@ -500,7 +500,8 @@ The generated CLK waveform was inspected using GTKWave. Since the original and s
 
 **Original Model Waveform** and *Smoothed Model Waveform**
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/087baa91-f125-44ca-adf9-1082dbf38687" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/5c08b96f-2799-4021-9ba5-bc8a9a598331" />
+
 ### 6.5 Original vs Smoothed Jitter Comparison
 
 To evaluate the effectiveness of weighted averaging, the original and smoothed PLL models were compared over the same settled measurement interval of 140–145 µs.
