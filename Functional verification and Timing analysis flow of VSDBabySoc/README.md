@@ -42,7 +42,7 @@ The main objectives are:
 - Analyse the worst setup and hold paths at the selected slow corner.
 - Understand the timing implications for real silicon.
 
-### Block diagram of GLS + STA FLow
+### Block Diagram of GLS and STA Flow
 <img width="1102" height="716" alt="image" src="https://github.com/user-attachments/assets/3d4a65b6-cad3-44af-add5-9ee544b6a92c" />
 ### Prediction Timing before custom STA
 <img width="1166" height="720" alt="image" src="https://github.com/user-attachments/assets/2aa93b12-214f-4d59-b776-e3ba9af3927f" />
@@ -98,7 +98,7 @@ The pre-synthesis and post-synthesis waveforms are compared at the specified che
 
 The following signals are inspected:
 
-- Processor-generated digital data (`RV_DAC` in the pre-synthesis waveform).
+- Processor-generated digital data (`RV_TO_DAC` in the pre-synthesis waveform).
 - Corresponding synthesized digital data (\core.OUT [9:0] in the GLS waveform).
 - DAC enable signal.
 - Top-level output (`OUT`).
@@ -112,7 +112,7 @@ The comparison is performed after reset has settled. Differences during startup 
 
 | Signal | RTL Simulation | Gate-Level Simulation |
 |---|---|---|
-| Digital data (`RV_TO_DAC` / `core.OUT`) | `0x15F` | `0x15F` |
+| Digital data (`RV_TO_DAC` / `\core.OUT [9:0]`) | `0x15F` | `0x15F` |
 | DAC Enable | `1` | `1` |
 | Top-level `OUT` | `0` | `0` |
 | Internal DAC analogue output | `0.3431085` | `0.3431085` |
